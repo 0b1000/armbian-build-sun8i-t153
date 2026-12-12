@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 03:45:00 +0800
+Subject: [PATCH] sunxi: t153: avoid E907 reserved-memory overlap for kernel_addr_r
+
+On Allwinner T153 (sun8i-t153), the board DTS reserves 0x42100000..0x42500000
+as no-map memory for the E907 coprocessor, which U-Boot's lmb_init() marks as
+LMB_NOOVERWRITE. The generic sunxi KERNEL_ADDR_R (0x42000000) overlaps this
+region when loading a 6 MiB zImage from SD card, causing fs_read_lmb_check()
+to fail and bootflow to fall back.
+
+Move KERNEL_ADDR_R to 0x46000000 on CONFIG_MACH_SUN8I_T153 so SD-card boot
+scripts load zImage cleanly without touching reserved memory.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ include/configs/sunxi-common.h | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+--- a/include/configs/sunxi-common.h
++++ b/include/configs/sunxi-common.h
+@@ -91,6 +91,19 @@
+ #define FDTOVERLAY_ADDR_R __stringify(SDRAM_OFFSET(FE00000))
+ #define RAMDISK_ADDR_R    __stringify(SDRAM_OFFSET(FF00000))
+ 
++#elif defined(CONFIG_MACH_SUN8I_T153)
++/*
++ * T153 reserves 0x42100000..0x42500000 for E907 remoteproc/rpmsg (no-map),
++ * so place zImage at 0x46000000 (96M offset) to avoid LMB overlap on load.
++ */
++#define BOOTM_SIZE        __stringify(0xa000000)
++#define KERNEL_ADDR_R     __stringify(SDRAM_OFFSET(6000000))
++#define FDT_ADDR_R        __stringify(SDRAM_OFFSET(3000000))
++#define SCRIPT_ADDR_R     __stringify(SDRAM_OFFSET(3100000))
++#define PXEFILE_ADDR_R    __stringify(SDRAM_OFFSET(3200000))
++#define FDTOVERLAY_ADDR_R __stringify(SDRAM_OFFSET(3300000))
++#define RAMDISK_ADDR_R    __stringify(SDRAM_OFFSET(3400000))
++
+ #elif (CONFIG_SUNXI_MINIMUM_DRAM_MB >= 256)
+ /*
+  * 160M RAM (256M minimum minus 64MB heap + 32MB for u-boot, stack, fb, etc.
+-- 
+2.34.1
