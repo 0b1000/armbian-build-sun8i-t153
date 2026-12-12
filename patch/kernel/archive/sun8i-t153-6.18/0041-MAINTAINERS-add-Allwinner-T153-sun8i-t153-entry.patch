@@ -1,0 +1,51 @@
+From e6c6a1de5a70863d4ad7b041dbf0b721d06f9679 Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 01:32:35 +0800
+Subject: [PATCH] MAINTAINERS: add Allwinner T153 (sun8i-t153) entry
+
+Add the ALLWINNER T153 (SUN8I-T153) SOC SUPPORT entry and list
+arch/arm/boot/dts/allwinner/ under ARM/Allwinner sunxi support.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ MAINTAINERS | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 41b87ea89..3cc0336b1 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -897,6 +897,22 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/hwlock/allwinner,sun6i-a31-hwspinlock.yaml
+ F:	drivers/hwspinlock/sun6i_hwspinlock.c
+ 
++ALLWINNER T153 (SUN8I-T153) SOC SUPPORT
++M:	0b1000 <14858335+0b1000@users.noreply.github.com>
++L:	linux-arm-kernel@lists.infradead.org
++L:	linux-sunxi@lists.linux.dev
++S:	Maintained
++F:	Documentation/devicetree/bindings/clock/allwinner,sun8i-t153-ccu.yaml
++F:	Documentation/devicetree/bindings/display/panel/alientek,atk-rgb-7-600p.yaml
++F:	Documentation/devicetree/bindings/phy/allwinner,sun8i-t153-usb-phy.yaml
++F:	Documentation/devicetree/bindings/pinctrl/allwinner,sun8i-t153-pinctrl.yaml
++F:	Documentation/devicetree/bindings/remoteproc/allwinner,sun8i-t153-rproc.yaml
++F:	Documentation/devicetree/bindings/usb/qinheng,ch334.yaml
++F:	arch/arm/boot/dts/allwinner/sun8i-t153*
++F:	drivers/remoteproc/sun8i_t153_rproc.c
++F:	include/dt-bindings/clock/sun8i-t153*
++F:	include/dt-bindings/reset/sun8i-t153*
++
+ ALLWINNER THERMAL DRIVER
+ M:	Vasily Khoruzhick <anarsoul@gmail.com>
+ M:	Yangtao Li <tiny.windzz@gmail.com>
+@@ -2310,6 +2326,7 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ L:	linux-sunxi@lists.linux.dev
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git
++F:	arch/arm/boot/dts/allwinner/
+ F:	arch/arm/mach-sunxi/
+ F:	arch/arm64/boot/dts/allwinner/
+ F:	drivers/clk/sunxi-ng/
+-- 
+2.34.1
+

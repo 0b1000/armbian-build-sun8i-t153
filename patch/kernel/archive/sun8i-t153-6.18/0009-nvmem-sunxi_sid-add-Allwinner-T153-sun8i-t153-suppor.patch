@@ -1,0 +1,28 @@
+From 58adfec1cbf063a31b6c40cf3cf3a183011a78c0 Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 01:32:28 +0800
+Subject: [PATCH] nvmem: sunxi_sid: add Allwinner T153 (sun8i-t153) support
+
+Add the allwinner,sun8i-t153-sid match entry to the sunxi SID
+efuse driver.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ drivers/nvmem/sunxi_sid.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/nvmem/sunxi_sid.c b/drivers/nvmem/sunxi_sid.c
+index ba14a7620..8f616394d 100644
+--- a/drivers/nvmem/sunxi_sid.c
++++ b/drivers/nvmem/sunxi_sid.c
+@@ -210,6 +210,7 @@ static const struct of_device_id sunxi_sid_of_match[] = {
+ 	{ .compatible = "allwinner,sun7i-a20-sid", .data = &sun7i_a20_cfg },
+ 	{ .compatible = "allwinner,sun8i-a83t-sid", .data = &sun50i_a64_cfg },
+ 	{ .compatible = "allwinner,sun8i-h3-sid", .data = &sun8i_h3_cfg },
++	{ .compatible = "allwinner,sun8i-t153-sid", .data = &sun50i_a64_cfg },
+ 	{ .compatible = "allwinner,sun20i-d1-sid", .data = &sun50i_a64_cfg },
+ 	{ .compatible = "allwinner,sun50i-a64-sid", .data = &sun50i_a64_cfg },
+ 	{ .compatible = "allwinner,sun50i-h5-sid", .data = &sun50i_a64_cfg },
+-- 
+2.34.1
+

@@ -1,0 +1,72 @@
+From d9d9dbb796d7e976bdcfa152364f4098e7ca01ec Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 01:32:30 +0800
+Subject: [PATCH] dt-bindings: spi: sun6i-a31-spi: add Allwinner T153
+ (sun8i-t153) compatible
+
+Document the allwinner,sun8i-t153-spi compatible string and 4-bit
+quad SPI properties in allwinner,sun6i-a31-spi.yaml.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ .../bindings/spi/allwinner,sun6i-a31-spi.yaml | 28 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/spi/allwinner,sun6i-a31-spi.yaml b/Documentation/devicetree/bindings/spi/allwinner,sun6i-a31-spi.yaml
+index 3b47b68b9..6adad49cd 100644
+--- a/Documentation/devicetree/bindings/spi/allwinner,sun6i-a31-spi.yaml
++++ b/Documentation/devicetree/bindings/spi/allwinner,sun6i-a31-spi.yaml
+@@ -8,6 +8,29 @@ title: Allwinner A31 SPI Controller
+ 
+ allOf:
+   - $ref: spi-controller.yaml
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: allwinner,sun8i-t153-spi
++    then:
++      patternProperties:
++        "^.*@[0-9a-f]+":
++          type: object
++          properties:
++            spi-rx-bus-width:
++              enum: [1, 2, 4]
++            spi-tx-bus-width:
++              enum: [1, 2, 4]
++    else:
++      patternProperties:
++        "^.*@[0-9a-f]+":
++          type: object
++          properties:
++            spi-rx-bus-width:
++              const: 1
++            spi-tx-bus-width:
++              const: 1
+ 
+ maintainers:
+   - Chen-Yu Tsai <wens@csie.org>
+@@ -28,6 +51,7 @@ properties:
+           - const: allwinner,sun8i-h3-spi
+       - items:
+           - enum:
++              - allwinner,sun8i-t153-spi
+               - allwinner,sun20i-d1-spi
+               - allwinner,sun50i-r329-spi-dbi
+           - const: allwinner,sun50i-r329-spi
+@@ -77,10 +101,10 @@ patternProperties:
+           maximum: 4
+ 
+       spi-rx-bus-width:
+-        const: 1
++        enum: [1, 2, 4]
+ 
+       spi-tx-bus-width:
+-        const: 1
++        enum: [1, 2, 4]
+ 
+ required:
+   - compatible
+-- 
+2.34.1
+
