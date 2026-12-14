@@ -1,36 +1,39 @@
-From e5d57736a26753cd889c3995ff6b5f898824aee3 Mon Sep 17 00:00:00 2001
+From 1d70a85a4db3256ad04468f4f0aaeb2b1d3dbb5b Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 03:50:17 +0800
 Subject: [PATCH] sunxi: t153: enable boot.scr bootmeth and move kernel_addr_r
  clear of E907
 
-Enable CONFIG_BOOTMETH_SCRIPT for the ATK-DLT153S-NAND defconfig so that
-"bootflow scan -b" also boots distributions that ship /boot/boot.scr, such
-as Armbian on a TF card. The existing "run nand_boot" fallback in
-CONFIG_BOOTCOMMAND still boots the SPI-NAND Buildroot system when no card
-or no bootable flow is found.
+Enable CONFIG_BOOTSTD_FULL and CONFIG_BOOTMETH_SCRIPT for the
+ATK-DLT153S-NAND defconfig so that "bootflow scan -b" is supported
+without failing with "Flags not supported" and boots distributions
+that ship /boot/boot.scr, such as Armbian on a TF card. The existing
+"run nand_boot" fallback in CONFIG_BOOTCOMMAND still boots the
+SPI-NAND Buildroot system when no card or no bootable flow is found.
 
-The board device tree reserves 0x42100000..0x42500000 as no-map memory for
-the E907 coprocessor, which U-Boot marks as LMB_NOOVERWRITE. The generic
-sunxi KERNEL_ADDR_R of 0x42000000 overlaps it when a 6 MiB zImage is
-loaded from a filesystem, so the LMB check aborts the load. Add a
-MACH_SUN8I_T153 specific load address block that places the kernel at
-0x46000000 and keeps the remaining buffers at their usual locations.
+The board device tree reserves 0x42100000..0x42500000 as no-map memory
+for the E907 coprocessor, which U-Boot marks as LMB_NOOVERWRITE. The
+generic sunxi KERNEL_ADDR_R of 0x42000000 overlaps it when a 6 MiB
+zImage is loaded from a filesystem, so the LMB check aborts the load.
+Add a MACH_SUN8I_T153 specific load address block that places the
+kernel at 0x46000000 and keeps the remaining buffers at their usual
+locations.
 
 Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
 ---
- configs/sun8i-t153-atk-dlt153s-nand_defconfig |  1 +
+ configs/sun8i-t153-atk-dlt153s-nand_defconfig |  2 ++
  include/configs/sunxi-common.h                | 15 +++++++++++++++
- 2 files changed, 16 insertions(+)
+ 2 files changed, 17 insertions(+)
 
 diff --git a/configs/sun8i-t153-atk-dlt153s-nand_defconfig b/configs/sun8i-t153-atk-dlt153s-nand_defconfig
-index 71c707b5..c6d58137 100644
+index 71c707b5..70dcfd69 100644
 --- a/configs/sun8i-t153-atk-dlt153s-nand_defconfig
 +++ b/configs/sun8i-t153-atk-dlt153s-nand_defconfig
-@@ -31,6 +31,7 @@ CONFIG_SPL_STACK_R_MALLOC_SIMPLE_LEN=0x200000
+@@ -31,6 +31,8 @@ CONFIG_SPL_STACK_R_MALLOC_SIMPLE_LEN=0x200000
  CONFIG_USE_BOOTCOMMAND=y
  CONFIG_ENV_SOURCE_FILE="atk-dlt153s-nand"
  CONFIG_BOOTCOMMAND="bootflow scan -b; run nand_boot"
++CONFIG_BOOTSTD_FULL=y
 +CONFIG_BOOTMETH_SCRIPT=y
  CONFIG_SPL_LOAD_FIT=y
  # CONFIG_SPL_FIT_IMAGE_TINY is not set
