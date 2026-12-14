@@ -1,4 +1,4 @@
-From a46c0be49f924f178093c93db8c7968a8c47bd34 Mon Sep 17 00:00:00 2001
+From e5d57736a26753cd889c3995ff6b5f898824aee3 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 03:50:17 +0800
 Subject: [PATCH] sunxi: t153: enable boot.scr bootmeth and move kernel_addr_r
