@@ -1,4 +1,4 @@
-From d06c39dfebb1f363b2577e92bdb9ab304f67b83f Mon Sep 17 00:00:00 2001
+From 25e944867ed3575dc839fa78559ca640e77f4667 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:34 +0800
 Subject: [PATCH] remoteproc: add Allwinner T153 (sun8i-t153) E907 remoteproc

@@ -1,4 +1,4 @@
-From 39d4a0e02b8df2368df39c5270e12497cfa95fe5 Mon Sep 17 00:00:00 2001
+From 3d09f495a99edb876757c0165b0344968d6725be Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:34 +0800
 Subject: [PATCH] drm/sun4i: add Allwinner T153 (sun8i-t153) display pipeline

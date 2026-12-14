@@ -1,4 +1,4 @@
-From 02335c8f6a202a001c6ebdbb03e17ab26b3fd9ec Mon Sep 17 00:00:00 2001
+From 468712831735fdc752b12b86aa3b1fbda1f12d96 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
 Subject: [PATCH] sunxi: t153: add open-source ARMv7 PSCI v1.0 support

@@ -1,4 +1,4 @@
-From 411434858125d5ecc7f7b5db1bae1c40e42dea62 Mon Sep 17 00:00:00 2001
+From b71e608d254ef283f708305dcd612d68ac1da8f8 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:28:41 +0800
 Subject: [PATCH] dts: upstream: arm: allwinner: add Allwinner T153
@@ -43,9 +43,9 @@ Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
  .../dt-bindings/reset/sun8i-t153-ccu.h        | 105 ++
  .../dt-bindings/reset/sun8i-t153-r-ccu.h      |  12 +
  ...un8i-t153-atk-dlt153s-nand-rgb-7-600p.dtso |  86 ++
- .../allwinner/sun8i-t153-atk-dlt153s-nand.dts | 372 +++++++
+ .../allwinner/sun8i-t153-atk-dlt153s-nand.dts | 377 +++++++
  .../src/arm/allwinner/sun8i-t153.dtsi         | 984 ++++++++++++++++++
- 35 files changed, 2631 insertions(+), 225 deletions(-)
+ 35 files changed, 2636 insertions(+), 225 deletions(-)
  create mode 100644 dts/upstream/Bindings/clock/allwinner,sun8i-t153-ccu.yaml
  create mode 100644 dts/upstream/Bindings/display/panel/alientek,atk-rgb-7-600p.yaml
  create mode 100644 dts/upstream/Bindings/phy/allwinner,sun8i-t153-usb-phy.yaml
@@ -2483,10 +2483,10 @@ index 00000000..ed19b21b
 +};
 diff --git a/dts/upstream/src/arm/allwinner/sun8i-t153-atk-dlt153s-nand.dts b/dts/upstream/src/arm/allwinner/sun8i-t153-atk-dlt153s-nand.dts
 new file mode 100644
-index 00000000..b70869ef
+index 00000000..119ab6d0
 --- /dev/null
 +++ b/dts/upstream/src/arm/allwinner/sun8i-t153-atk-dlt153s-nand.dts
-@@ -0,0 +1,372 @@
+@@ -0,0 +1,377 @@
 +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
 +/*
 + * Copyright (C) 2024 Allwinner Technology Co., Ltd.
@@ -2587,6 +2587,11 @@ index 00000000..b70869ef
 +		simple-audio-card,mclk-fs = <256>;
 +		simple-audio-card,bitclock-master = <&sound_cpu>;
 +		simple-audio-card,frame-master = <&sound_cpu>;
++		simple-audio-card,widgets =
++			"Headphone", "Headphones";
++		simple-audio-card,routing =
++			"Headphones", "HPOL",
++			"Headphones", "HPOR";
 +		simple-audio-card,hp-det-gpios = <&pio 9 0 GPIO_ACTIVE_HIGH>; /* PJ0 */
 +
 +		sound_cpu: simple-audio-card,cpu {

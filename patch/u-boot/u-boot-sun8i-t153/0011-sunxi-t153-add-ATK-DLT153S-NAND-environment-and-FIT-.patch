@@ -1,4 +1,4 @@
-From 3060ccd717b4b64df9034ecaa1aeb8c51b7e29e7 Mon Sep 17 00:00:00 2001
+From f86c096268dfea6f160c0705380aa7de57379397 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
 Subject: [PATCH] sunxi: t153: add ATK-DLT153S-NAND environment and FIT/BOOTSTD

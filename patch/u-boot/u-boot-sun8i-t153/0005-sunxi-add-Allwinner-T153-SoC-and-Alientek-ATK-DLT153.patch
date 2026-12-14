@@ -1,4 +1,4 @@
-From 31a16d518caa791cbee0d12c332df10f5ccd4d45 Mon Sep 17 00:00:00 2001
+From c9f99072de4b695d52114cd31d8f9b29022f1d77 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:14 +0800
 Subject: [PATCH] sunxi: add Allwinner T153 SoC and Alientek ATK-DLT153S-NAND

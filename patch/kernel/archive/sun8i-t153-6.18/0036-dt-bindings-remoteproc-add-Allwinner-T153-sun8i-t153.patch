@@ -1,4 +1,4 @@
-From c03fbefbc9794e414cca4a986f49d4a47e567f12 Mon Sep 17 00:00:00 2001
+From 7c62e8d8f71071f5e6310ece52abad05e987f1ae Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:34 +0800
 Subject: [PATCH] dt-bindings: remoteproc: add Allwinner T153 (sun8i-t153) E907
