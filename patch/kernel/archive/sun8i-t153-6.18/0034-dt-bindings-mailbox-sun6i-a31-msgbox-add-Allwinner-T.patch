@@ -1,4 +1,4 @@
-From 36ceb202d61db7184192cf8ab28bde61cf62f60a Mon Sep 17 00:00:00 2001
+From dc681b4c164feee1d09bb11a4742a2a9cd683ca0 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:33 +0800
 Subject: [PATCH] dt-bindings: mailbox: sun6i-a31-msgbox: add Allwinner T153

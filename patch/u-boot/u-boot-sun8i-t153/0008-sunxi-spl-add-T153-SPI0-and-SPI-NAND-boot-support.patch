@@ -1,4 +1,4 @@
-From 82219f3e0bff107097756c99a20acaf801d60b1a Mon Sep 17 00:00:00 2001
+From 95cb5dea244c39a5274dd50f8f340e989e28e538 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
 Subject: [PATCH] sunxi: spl: add T153 SPI0 and SPI-NAND boot support

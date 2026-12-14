@@ -1,4 +1,4 @@
-From 555cb41d5a4fdd2c0d247581609dd119648a9d2a Mon Sep 17 00:00:00 2001
+From fe23c66c258bdd24d5365fdba8d5d3bc8452bd0e Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:33 +0800
 Subject: [PATCH] mailbox: sun6i-msgbox: add Allwinner T153 (sun8i-t153)

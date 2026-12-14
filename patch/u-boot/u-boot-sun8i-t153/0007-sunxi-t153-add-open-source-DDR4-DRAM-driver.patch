@@ -1,4 +1,4 @@
-From bd01e111aaecfdb4c33fd9e13d37e60d70eab5a7 Mon Sep 17 00:00:00 2001
+From 59fce0118e4a30444528e5beb21288f7e131361d Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
 Subject: [PATCH] sunxi: t153: add open-source DDR4 DRAM driver

@@ -1,4 +1,4 @@
-From e20ac83b5c37282645bf42307dbb7fc674cb643f Mon Sep 17 00:00:00 2001
+From f6d9480bb38116e8b7588d91251098075e5ea22e Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:28:41 +0800
 Subject: [PATCH] clk: sunxi: add Allwinner T153 (sun8i-t153) CCU clock and
