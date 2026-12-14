@@ -1,4 +1,4 @@
-From 4284cf7a8e3f3f3ede497edf3cc27a1c151a38ad Mon Sep 17 00:00:00 2001
+From 04cb9f7bf9b748df49e8ec0fe858510bff00ff1a Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
 Subject: [PATCH] sunxi: t153: add software FEL mode and SPI-NAND cold boot
