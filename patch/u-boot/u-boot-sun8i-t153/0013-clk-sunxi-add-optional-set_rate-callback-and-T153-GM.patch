@@ -1,0 +1,152 @@
+From d26f6faa5ea38e80cb4db3109093d6a3faed3e15 Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 03:10:14 +0800
+Subject: [PATCH 13/15] clk: sunxi: add optional set_rate callback and T153
+ GMAC PHY divider support
+
+Add an optional set_rate callback to struct ccu_desc and wire it up in
+sunxi_clk_ops so assigned-clock-rates does not fail with -ENOSYS.
+
+Implement t153_ccu_set_rate() for CLK_GMAC0_PHY (0x1400) and
+CLK_GMAC1_PHY (0x1410), dividing from the fixed 150 MHz
+pll-peri0-150m clock.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ drivers/clk/sunxi/clk_sunxi.c | 11 +++++++++++
+ drivers/clk/sunxi/clk_t153.c  | 30 ++++++++++++++++++++++++++++++
+ include/clk/sunxi.h           | 26 +++++++++++++++-----------
+ 3 files changed, 56 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/clk/sunxi/clk_sunxi.c b/drivers/clk/sunxi/clk_sunxi.c
+index b6d07ee3..190c3d55 100644
+--- a/drivers/clk/sunxi/clk_sunxi.c
++++ b/drivers/clk/sunxi/clk_sunxi.c
+@@ -64,9 +64,20 @@ static int sunxi_clk_disable(struct clk *clk)
+ 	return sunxi_set_gate(clk, false);
+ }
+ 
++static ulong sunxi_clk_set_rate(struct clk *clk, ulong rate)
++{
++	struct ccu_plat *plat = dev_get_plat(clk->dev);
++
++	if (plat->desc->set_rate)
++		return plat->desc->set_rate(plat, clk->id, rate);
++
++	return -ENOSYS;
++}
++
+ static const struct clk_ops sunxi_clk_ops = {
+ 	.enable = sunxi_clk_enable,
+ 	.disable = sunxi_clk_disable,
++	.set_rate = sunxi_clk_set_rate,
+ };
+ 
+ static int sunxi_clk_bind(struct udevice *dev)
+diff --git a/drivers/clk/sunxi/clk_t153.c b/drivers/clk/sunxi/clk_t153.c
+index 5cdb7b8f..d5437acd 100644
+--- a/drivers/clk/sunxi/clk_t153.c
++++ b/drivers/clk/sunxi/clk_t153.c
+@@ -3,11 +3,13 @@
+  * Copyright (C) 2024 Allwinner Technology Co., Ltd.
+  */
+ 
++#include <asm/io.h>
+ #include <clk-uclass.h>
+ #include <dm.h>
+ #include <errno.h>
+ #include <clk/sunxi.h>
+ #include <linux/bitops.h>
++#include <linux/kernel.h>
+ 
+ #include <dt-bindings/clock/sun8i-t153-ccu.h>
+ #include <dt-bindings/reset/sun8i-t153-ccu.h>
+@@ -118,9 +120,37 @@ static struct ccu_reset t153_resets[] = {
+ 	[RST_BUS_GMAC1_AHB]		= RESET(0x141c, BIT(16)),
+ };
+ 
++static ulong t153_ccu_set_rate(struct ccu_plat *plat, unsigned long id,
++			       ulong rate)
++{
++	u32 off, div;
++
++	switch (id) {
++	case CLK_GMAC0_PHY:
++		off = 0x1400;
++		break;
++	case CLK_GMAC1_PHY:
++		off = 0x1410;
++		break;
++	default:
++		return -ENOSYS;
++	}
++
++	if (!rate)
++		return -EINVAL;
++
++	/* Both GMAC PHY clocks are divided from fixed pll-peri0-150m. */
++	div = DIV_ROUND_UP(150000000UL, rate);
++	div = clamp_val(div, 1U, 32U);
++	clrsetbits_le32(plat->base + off, GENMASK(4, 0), div - 1);
++
++	return 150000000UL / div;
++}
++
+ const struct ccu_desc t153_ccu_desc = {
+ 	.gates = t153_gates,
+ 	.resets = t153_resets,
+ 	.num_gates = ARRAY_SIZE(t153_gates),
+ 	.num_resets = ARRAY_SIZE(t153_resets),
++	.set_rate = t153_ccu_set_rate,
+ };
+diff --git a/include/clk/sunxi.h b/include/clk/sunxi.h
+index 09cc7a4f..6934023c 100644
+--- a/include/clk/sunxi.h
++++ b/include/clk/sunxi.h
+@@ -61,28 +61,32 @@ struct ccu_reset {
+ 	.flags = CCU_RST_F_IS_VALID,		\
+ }
+ 
++/**
++ * struct ccu_plat - sunxi clock control unit platform data
++ *
++ * @base:	base address
++ * @desc:	ccu descriptor
++ */
++struct ccu_plat {
++	void *base;
++	const struct ccu_desc *desc;
++};
++
+ /**
+  * struct ccu_desc - clock control unit descriptor
+  *
+  * @gates:	clock gates
+  * @resets:	reset unit
++ * @num_gates:	number of clock gates
++ * @num_resets:	number of reset controls
++ * @set_rate:	optional clock rate callback
+  */
+ struct ccu_desc {
+ 	const struct ccu_clk_gate *gates;
+ 	const struct ccu_reset *resets;
+ 	u8 num_gates;
+ 	u8 num_resets;
+-};
+-
+-/**
+- * struct ccu_plat - sunxi clock control unit platform data
+- *
+- * @base:	base address
+- * @desc:	ccu descriptor
+- */
+-struct ccu_plat {
+-	void *base;
+-	const struct ccu_desc *desc;
++	ulong (*set_rate)(struct ccu_plat *plat, unsigned long id, ulong rate);
+ };
+ 
+ #endif /* _CLK_SUNXI_H */
+-- 
+2.34.1
+

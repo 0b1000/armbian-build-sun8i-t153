@@ -1,7 +1,7 @@
 From f7aa313e0a86675083f612bda1a80cd029945345 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:28:41 +0800
-Subject: [PATCH 04/12] spi: mmc: sunxi: add Allwinner T153 (sun8i-t153) SPI
+Subject: [PATCH 04/15] spi: mmc: sunxi: add Allwinner T153 (sun8i-t153) SPI
  and MMC support
 
 Add Allwinner T153 (sun8i-t153) compatible data and clock/reset

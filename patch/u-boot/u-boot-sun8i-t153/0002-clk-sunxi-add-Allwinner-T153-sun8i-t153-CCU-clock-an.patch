@@ -1,7 +1,7 @@
 From 87dfb63f70dd79a30a62c6e7d7a33f3f667d8319 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:28:41 +0800
-Subject: [PATCH 02/12] clk: sunxi: add Allwinner T153 (sun8i-t153) CCU clock
+Subject: [PATCH 02/15] clk: sunxi: add Allwinner T153 (sun8i-t153) CCU clock
  and reset driver
 
 Add the sunxi CCU clock and reset tables and driver registration for

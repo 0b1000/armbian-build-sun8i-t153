@@ -1,7 +1,7 @@
 From 8700c0ed7edd55956b07fe00c3e892fb10845cd4 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
-Subject: [PATCH 11/12] sunxi: t153: add ATK-DLT153S-NAND environment and
+Subject: [PATCH 11/15] sunxi: t153: add ATK-DLT153S-NAND environment and
  FIT/BOOTSTD boot flow
 
 Add board/sunxi/atk-dlt153s-nand.env to scan BOOTSTD targets (fel, mmc0)

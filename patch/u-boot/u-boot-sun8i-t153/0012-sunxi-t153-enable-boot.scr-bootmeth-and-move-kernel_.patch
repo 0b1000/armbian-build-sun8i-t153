@@ -1,7 +1,7 @@
 From 32b68cbc0b9235ffc9c958119032ac3f3e3d9d7c Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 03:50:17 +0800
-Subject: [PATCH 12/12] sunxi: t153: enable boot.scr bootmeth and move
+Subject: [PATCH 12/15] sunxi: t153: enable boot.scr bootmeth and move
  kernel_addr_r clear of E907
 
 Enable CONFIG_BOOTSTD_FULL and CONFIG_BOOTMETH_SCRIPT for the

@@ -1,7 +1,7 @@
 From 0e82cfc4eb7ed3f35319719edc9e8ecef843238f Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:28:41 +0800
-Subject: [PATCH 01/12] dts: upstream: arm: allwinner: add Allwinner T153
+Subject: [PATCH 01/15] dts: upstream: arm: allwinner: add Allwinner T153
  (sun8i-t153) DTS and bindings
 
 Import the Allwinner T153 (sun8i-t153) device tree, Alientek

@@ -1,0 +1,212 @@
+From 962e612a871dfee21daf8f27b730e326710cb102 Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 03:10:14 +0800
+Subject: [PATCH 14/15] net: dwc_eth_qos_sunxi: add Allwinner T153 GMAC support
+
+Add allwinner,sun8i-t153-gmac support using the dedicated GMAC cfg
+register (offset 0x00, with the extended ETXDC bits [17:16]) and
+ensuring the GMAC TOP_AHB reset is deasserted on cold boot.
+
+Use EQOS_AXI_WIDTH_64 for eqos_sun8i_t153_config to match the 64-bit
+AXI descriptor stride (aligned with eqos_sunxi_config), fixing RX DMA
+descriptor misalignment verified with DHCP, ping, TFTP, and NFSv3
+root boot.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ drivers/net/dwc_eth_qos.c       |   4 ++
+ drivers/net/dwc_eth_qos.h       |   1 +
+ drivers/net/dwc_eth_qos_sunxi.c | 123 ++++++++++++++++++++++++++++++++
+ 3 files changed, 128 insertions(+)
+
+diff --git a/drivers/net/dwc_eth_qos.c b/drivers/net/dwc_eth_qos.c
+index e7cf68d0..32eebb8e 100644
+--- a/drivers/net/dwc_eth_qos.c
++++ b/drivers/net/dwc_eth_qos.c
+@@ -1666,6 +1666,10 @@ static const struct udevice_id eqos_ids[] = {
+ 	},
+ #endif
+ #if IS_ENABLED(CONFIG_DWC_ETH_QOS_SUNXI)
++	{
++		.compatible = "allwinner,sun8i-t153-gmac",
++		.data = (ulong)&eqos_sun8i_t153_config
++	},
+ 	{
+ 		.compatible = "allwinner,sun55i-a523-gmac200",
+ 		.data = (ulong)&eqos_sunxi_config
+diff --git a/drivers/net/dwc_eth_qos.h b/drivers/net/dwc_eth_qos.h
+index ccb3c3a1..d476d450 100644
+--- a/drivers/net/dwc_eth_qos.h
++++ b/drivers/net/dwc_eth_qos.h
+@@ -319,3 +319,4 @@ extern struct eqos_config eqos_jh7110_config;
+ extern struct eqos_config eqos_adi_config;
+ extern struct eqos_config eqos_mtk_config;
+ extern struct eqos_config eqos_sunxi_config;
++extern struct eqos_config eqos_sun8i_t153_config;
+diff --git a/drivers/net/dwc_eth_qos_sunxi.c b/drivers/net/dwc_eth_qos_sunxi.c
+index 91d871dd..1e02cae2 100644
+--- a/drivers/net/dwc_eth_qos_sunxi.c
++++ b/drivers/net/dwc_eth_qos_sunxi.c
+@@ -5,6 +5,7 @@
+  * Copyright (C) 2026 Junhui Liu <junhui.liu@pigmoral.tech>
+  */
+ 
++#include <asm/io.h>
+ #include <clk.h>
+ #include <dm.h>
+ #include <dm/device.h>
+@@ -23,11 +24,20 @@
+ #include "dwc_eth_qos.h"
+ 
+ #define SYSCON_REG			0x34
++#define T153_GMAC_CFG_REG		0x00
++
++#define T153_CCU_BASE			0x02002000
++#define T153_GMAC0_BASE			0x04500000
++#define T153_GMAC1_BASE			0x04510000
++#define T153_CCU_GMAC0_BGR_REG		0x140c
++#define T153_CCU_GMAC1_BGR_REG		0x141c
++#define T153_CCU_GMAC_TOP_AHB_RST	BIT(18)
+ 
+ #define SYSCON_PHY_SELECT		BIT(15) /* 1: internal, 0: external */
+ /* RMII specific bits */
+ #define SYSCON_RMII_EN			BIT(13) /* 1: enable RMII (overrides EPIT) */
+ /* Generic system control EMAC_CLK bits */
++#define T153_ETXDC_H_MASK		GENMASK(17, 16)
+ #define SYSCON_ETXDC_MASK		GENMASK(12, 10)
+ #define SYSCON_ERXDC_MASK		GENMASK(9, 5)
+ /* EMAC PHY Interface Type */
+@@ -130,6 +140,78 @@ static int eqos_stop_clks_sunxi(struct udevice *dev)
+ 	return clk_disable_bulk(&data->clks);
+ }
+ 
++static int sun8i_t153_gmac_set_cfg(struct udevice *dev,
++				   phy_interface_t interface_type)
++{
++	void __iomem *cfg_base;
++	fdt_addr_t mac_base;
++	u32 val, reg = 0;
++
++	cfg_base = dev_read_addr_index_ptr(dev, 1);
++	if (!cfg_base) {
++		dev_err(dev, "Unable to map GMAC cfg registers\n");
++		return -EINVAL;
++	}
++
++	/* Ensure GMAC TOP_AHB reset is deasserted on cold boot. */
++	mac_base = dev_read_addr_index(dev, 0);
++	if (mac_base == T153_GMAC0_BASE)
++		setbits_le32(T153_CCU_BASE + T153_CCU_GMAC0_BGR_REG,
++			     T153_CCU_GMAC_TOP_AHB_RST);
++	else if (mac_base == T153_GMAC1_BASE)
++		setbits_le32(T153_CCU_BASE + T153_CCU_GMAC1_BGR_REG,
++			     T153_CCU_GMAC_TOP_AHB_RST);
++
++	if (!dev_read_u32(dev, "tx-internal-delay-ps", &val)) {
++		if (val % 100) {
++			dev_err(dev, "tx-delay must be a multiple of 100\n");
++			return -EINVAL;
++		}
++		val /= 100;
++		if (val > 31) {
++			dev_err(dev, "TX clock delay exceeds maximum\n");
++			return -EINVAL;
++		}
++		reg |= FIELD_PREP(T153_ETXDC_H_MASK, val >> 3);
++		reg |= FIELD_PREP(SYSCON_ETXDC_MASK, val & 0x7);
++	}
++
++	if (!dev_read_u32(dev, "rx-internal-delay-ps", &val)) {
++		if (val % 100) {
++			dev_err(dev, "rx-delay must be a multiple of 100\n");
++			return -EINVAL;
++		}
++		val /= 100;
++		if (!FIELD_FIT(SYSCON_ERXDC_MASK, val)) {
++			dev_err(dev, "Invalid RX clock delay: %d\n", val);
++			return -EINVAL;
++		}
++		reg |= FIELD_PREP(SYSCON_ERXDC_MASK, val);
++	}
++
++	switch (interface_type) {
++	case PHY_INTERFACE_MODE_MII:
++		break;
++	case PHY_INTERFACE_MODE_RGMII:
++	case PHY_INTERFACE_MODE_RGMII_ID:
++	case PHY_INTERFACE_MODE_RGMII_RXID:
++	case PHY_INTERFACE_MODE_RGMII_TXID:
++		reg |= SYSCON_EPIT | SYSCON_ETCS_INT_GMII;
++		break;
++	case PHY_INTERFACE_MODE_RMII:
++		reg |= SYSCON_RMII_EN;
++		break;
++	default:
++		dev_err(dev, "Unsupported interface mode: %s\n",
++			phy_interface_strings[interface_type]);
++		return -EINVAL;
++	}
++
++	writel(reg, cfg_base + T153_GMAC_CFG_REG);
++
++	return 0;
++}
++
+ static int eqos_start_resets_sunxi(struct udevice *dev)
+ {
+ 	struct eth_pdata *pdata = dev_get_plat(dev);
+@@ -143,6 +225,19 @@ static int eqos_start_resets_sunxi(struct udevice *dev)
+ 	return sunxi_gmac_set_syscon(dev, pdata->phy_interface);
+ }
+ 
++static int eqos_start_resets_sun8i_t153(struct udevice *dev)
++{
++	struct eth_pdata *pdata = dev_get_plat(dev);
++	struct sunxi_platform_data *data = pdata->priv_pdata;
++	int ret;
++
++	ret = reset_deassert_bulk(&data->resets);
++	if (ret)
++		return ret;
++
++	return sun8i_t153_gmac_set_cfg(dev, pdata->phy_interface);
++}
++
+ static int eqos_stop_resets_sunxi(struct udevice *dev)
+ {
+ 	struct eth_pdata *pdata = dev_get_plat(dev);
+@@ -252,3 +347,31 @@ struct eqos_config __maybe_unused eqos_sunxi_config = {
+ 	.interface = dev_read_phy_mode,
+ 	.ops = &eqos_sunxi_ops
+ };
++
++static struct eqos_ops eqos_sun8i_t153_ops = {
++	.eqos_inval_desc = eqos_inval_desc_generic,
++	.eqos_flush_desc = eqos_flush_desc_generic,
++	.eqos_inval_buffer = eqos_inval_buffer_generic,
++	.eqos_flush_buffer = eqos_flush_buffer_generic,
++	.eqos_probe_resources = eqos_probe_resources_sunxi,
++	.eqos_remove_resources = eqos_remove_resources_sunxi,
++	.eqos_stop_resets = eqos_stop_resets_sunxi,
++	.eqos_start_resets = eqos_start_resets_sun8i_t153,
++	.eqos_stop_clks = eqos_stop_clks_sunxi,
++	.eqos_start_clks = eqos_start_clks_sunxi,
++	.eqos_calibrate_pads = eqos_null_ops,
++	.eqos_disable_calibration = eqos_null_ops,
++	.eqos_set_tx_clk_speed = eqos_null_ops,
++	.eqos_get_enetaddr = eqos_null_ops,
++};
++
++struct eqos_config __maybe_unused eqos_sun8i_t153_config = {
++	.reg_access_always_ok = false,
++	.mdio_wait = 10,
++	.swr_wait = 50,
++	.config_mac = EQOS_MAC_RXQ_CTRL0_RXQ0EN_ENABLED_DCB,
++	.config_mac_mdio = EQOS_MAC_MDIO_ADDRESS_CR_150_250,
++	.axi_bus_width = EQOS_AXI_WIDTH_64,
++	.interface = dev_read_phy_mode,
++	.ops = &eqos_sun8i_t153_ops
++};
+-- 
+2.34.1
+
