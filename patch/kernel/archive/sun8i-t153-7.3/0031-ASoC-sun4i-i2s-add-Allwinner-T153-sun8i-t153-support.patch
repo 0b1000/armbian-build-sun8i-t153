@@ -1,0 +1,32 @@
+From c633ffd11ecaf4e9a5ea1d0486434dba81623394 Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 17:06:27 +0800
+Subject: [PATCH 31/40] ASoC: sun4i-i2s: add Allwinner T153 (sun8i-t153)
+ support
+
+Add Allwinner T153 (sun8i-t153) quirks and compatible match entry to
+sun4i-i2s.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ sound/soc/sunxi/sun4i-i2s.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/sound/soc/sunxi/sun4i-i2s.c b/sound/soc/sunxi/sun4i-i2s.c
+index 716fa4d87..35f4da6d2 100644
+--- a/sound/soc/sunxi/sun4i-i2s.c
++++ b/sound/soc/sunxi/sun4i-i2s.c
+@@ -1657,6 +1657,10 @@ static const struct of_device_id sun4i_i2s_match[] = {
+ 		.compatible = "allwinner,sun8i-h3-i2s",
+ 		.data = &sun8i_h3_i2s_quirks,
+ 	},
++	{
++		.compatible = "allwinner,sun8i-t153-i2s",
++		.data = &sun50i_r329_i2s_quirks,
++	},
+ 	{
+ 		.compatible = "allwinner,sun50i-a64-codec-i2s",
+ 		.data = &sun50i_a64_codec_i2s_quirks,
+-- 
+2.34.1
+

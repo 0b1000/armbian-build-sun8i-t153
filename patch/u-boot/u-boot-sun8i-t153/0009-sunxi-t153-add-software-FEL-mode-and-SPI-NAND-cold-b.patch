@@ -1,7 +1,8 @@
-From a7a247182ef054d9b57390aa7ce0d0f36de1ad29 Mon Sep 17 00:00:00 2001
+From 3d0f6f7771fad8c45215c8250d8aa08e1d28cff4 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
-Subject: [PATCH] sunxi: t153: add software FEL mode and SPI-NAND cold boot
+Subject: [PATCH 09/12] sunxi: t153: add software FEL mode and SPI-NAND cold
+ boot
 
 Support SRAM_A1 cold-boot entry at 0x40000, RTC FEL magic detection in
 board_init_f() returning to BROM FEL entry 0x20, and the U-Boot efex/fel

@@ -1,7 +1,7 @@
-From 59fce0118e4a30444528e5beb21288f7e131361d Mon Sep 17 00:00:00 2001
+From 5ccc9aeca75d9e2228db58f74d7e621ac14404ba Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
-Subject: [PATCH] sunxi: t153: add open-source DDR4 DRAM driver
+Subject: [PATCH 07/12] sunxi: t153: add open-source DDR4 DRAM driver
 
 Add the open-source DDR4 DRAM initialization driver for Allwinner T153,
 exposing PARA0..2, MR0..6, and TPR6..14 Kconfig parameters and

@@ -1,7 +1,7 @@
-From 95cb5dea244c39a5274dd50f8f340e989e28e538 Mon Sep 17 00:00:00 2001
+From f9163af254d9d80402ddd3353d739bd2cf283ec3 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
-Subject: [PATCH] sunxi: spl: add T153 SPI0 and SPI-NAND boot support
+Subject: [PATCH 08/12] sunxi: spl: add T153 SPI0 and SPI-NAND boot support
 
 Add T153 SPI0 clock/pinmux handling and SPL SPI-NAND page read support
 with transfer timeouts, ECC status checking, factory bad-block skipping,
