@@ -1,4 +1,4 @@
-From b58def06e84f62132497d8a4adee5442237f88b5 Mon Sep 17 00:00:00 2001
+From 196946e76bdae2ec189b55183542717e8420010c Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:26 +0800
 Subject: [PATCH 23/40] pwm: sun4i: add Allwinner T153 (sun8i-t153) support

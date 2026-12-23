@@ -1,4 +1,4 @@
-From 957be0eb6545eaf9ab94948809aebff9d0b2a96c Mon Sep 17 00:00:00 2001
+From 1b20ac7ddbed93b69b9dd44c284e8cf0130ce187 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:29 +0800
 Subject: [PATCH 11/40] thermal: sun8i: add Allwinner T153 (sun8i-t153) support

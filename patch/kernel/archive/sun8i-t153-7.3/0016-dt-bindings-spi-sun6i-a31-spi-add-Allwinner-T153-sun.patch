@@ -1,4 +1,4 @@
-From 7da79811ceaa53fe9afd67a0d5363eca9f2275a3 Mon Sep 17 00:00:00 2001
+From a3270c7375b7c67df11fb7690b151714f97fb007 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:25 +0800
 Subject: [PATCH 16/40] dt-bindings: spi: sun6i-a31-spi: add Allwinner T153

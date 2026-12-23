@@ -1,4 +1,4 @@
-From c633ffd11ecaf4e9a5ea1d0486434dba81623394 Mon Sep 17 00:00:00 2001
+From 38d4ef78fbd92c45ce24359b7a09a387353b0ae8 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:27 +0800
 Subject: [PATCH 31/40] ASoC: sun4i-i2s: add Allwinner T153 (sun8i-t153)

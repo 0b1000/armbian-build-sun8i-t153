@@ -1,4 +1,4 @@
-From 2c9e8a8c59c9934463390ba933a8e82f225e7348 Mon Sep 17 00:00:00 2001
+From 412ffa0b90829335dc332ed264e74a4ebb7c1145 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:27 +0800
 Subject: [PATCH 04/40] dt-bindings: dma: sun50i-a64-dma: add Allwinner T153

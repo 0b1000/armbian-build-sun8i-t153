@@ -1,4 +1,4 @@
-From 7c665927486d55324da63f5a6d265077daa73087 Mon Sep 17 00:00:00 2001
+From d6a2ff115072a63030d9751530eaa7cc923db9e8 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:42 +0800
 Subject: [PATCH 38/40] ARM: dts: sunxi: add Allwinner T153 SoC and

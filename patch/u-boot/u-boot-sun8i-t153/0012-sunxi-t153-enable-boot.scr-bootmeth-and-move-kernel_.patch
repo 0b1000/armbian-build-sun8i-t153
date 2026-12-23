@@ -1,4 +1,4 @@
-From 742964c77164ba3cd2660cc6aa14efc7b11ef6bb Mon Sep 17 00:00:00 2001
+From 5029836088969cbd80314a0d3754d00b529df662 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 03:50:17 +0800
 Subject: [PATCH 12/12] sunxi: t153: enable boot.scr bootmeth and move

@@ -1,4 +1,4 @@
-From 61e74b588ed0544e295401e0a871b3ca88879b62 Mon Sep 17 00:00:00 2001
+From 31d421ddab287d11d059c44b1d66b944d45a7e17 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:25 +0800
 Subject: [PATCH 22/40] dt-bindings: pwm: sun4i-a10-pwm: add Allwinner T153

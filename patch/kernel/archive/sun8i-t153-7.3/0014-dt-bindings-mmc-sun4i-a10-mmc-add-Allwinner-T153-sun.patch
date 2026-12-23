@@ -1,4 +1,4 @@
-From 2cce1111033accc125705b6ff788ba84a96ba956 Mon Sep 17 00:00:00 2001
+From 38461ada3a1e96aaf963c3f089c70d123d6176c6 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:24 +0800
 Subject: [PATCH 14/40] dt-bindings: mmc: sun4i-a10-mmc: add Allwinner T153

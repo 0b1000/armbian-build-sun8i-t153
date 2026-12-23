@@ -1,4 +1,4 @@
-From 9fa5ccc4a93ff30bff702f546290b192a4454b79 Mon Sep 17 00:00:00 2001
+From a9c0581385a9b4855ce8caabe3e03031f119a055 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:26 +0800
 Subject: [PATCH 26/40] dt-bindings: net: sun8i-a83t-emac: add Allwinner T153

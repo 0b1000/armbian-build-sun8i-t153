@@ -1,4 +1,4 @@
-From dd8165f16e6325c9ae5e1e43c2d4ae178b285f8e Mon Sep 17 00:00:00 2001
+From b459758a6efc8cd7647c945f040024405bad4e52 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:25 +0800
 Subject: [PATCH 17/40] spi: sun6i: add Allwinner T153 (sun8i-t153) support

@@ -1,4 +1,4 @@
-From cd554eeefe5fe97d23ff6b0044e2f31d12c88f15 Mon Sep 17 00:00:00 2001
+From a727f77daf62d2f130077bf722ca8c6f68dad64b Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:28 +0800
 Subject: [PATCH 07/40] watchdog: sunxi: add Allwinner T153 (sun8i-t153)

@@ -1,4 +1,4 @@
-From bed2ca04659fb018e8b4d368aa5e2141726d4459 Mon Sep 17 00:00:00 2001
+From 5f732754127601f939120a9f1152fd04f3e2c9b3 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:28 +0800
 Subject: [PATCH 06/40] dt-bindings: watchdog: sun4i-a10-wdt: add Allwinner

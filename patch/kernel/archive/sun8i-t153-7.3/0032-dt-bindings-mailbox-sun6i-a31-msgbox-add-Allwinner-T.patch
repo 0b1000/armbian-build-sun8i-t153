@@ -1,4 +1,4 @@
-From b46fd1c2504c7e1d6c85a07995c87454e548ae5b Mon Sep 17 00:00:00 2001
+From c827b46c9ca7e35c6fd3557499447297f44c7531 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:27 +0800
 Subject: [PATCH 32/40] dt-bindings: mailbox: sun6i-a31-msgbox: add Allwinner

@@ -1,4 +1,4 @@
-From ce34283b7215dbd6ed0f1d8964519eaf99efec43 Mon Sep 17 00:00:00 2001
+From 20de4c146686762581c8d2093d73f9da4746ee39 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:27 +0800
 Subject: [PATCH 30/40] dt-bindings: sound: sun4i-a10-i2s: add Allwinner T153

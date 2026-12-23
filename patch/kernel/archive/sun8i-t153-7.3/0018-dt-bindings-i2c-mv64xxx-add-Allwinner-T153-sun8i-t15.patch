@@ -1,4 +1,4 @@
-From 940f36fb8bd42e6f22d742de50ea7fd31cb0c702 Mon Sep 17 00:00:00 2001
+From 50b1bd3838219d2333e25115c41a542a9e2999d7 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:25 +0800
 Subject: [PATCH 18/40] dt-bindings: i2c: mv64xxx: add Allwinner T153

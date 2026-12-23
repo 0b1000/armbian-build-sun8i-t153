@@ -1,4 +1,4 @@
-From b1400a2c53bb95e94eeaa56e98e5c5a1a97dda38 Mon Sep 17 00:00:00 2001
+From fac262800ade9bca8b73263a4b8051108f42bec2 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:42 +0800
 Subject: [PATCH 37/40] drm/sun4i: add Allwinner T153 (sun8i-t153) display
