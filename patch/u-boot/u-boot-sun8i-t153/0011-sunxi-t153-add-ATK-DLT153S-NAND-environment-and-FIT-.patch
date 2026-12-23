@@ -1,4 +1,4 @@
-From a251c9e8503ddcb7cb1b117685f81ab8651d44b4 Mon Sep 17 00:00:00 2001
+From 8700c0ed7edd55956b07fe00c3e892fb10845cd4 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:31 +0800
 Subject: [PATCH 11/12] sunxi: t153: add ATK-DLT153S-NAND environment and

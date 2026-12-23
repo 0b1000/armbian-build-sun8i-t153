@@ -1,4 +1,4 @@
-From ec23f4be313ca7945e14601743a11975fca3c2b3 Mon Sep 17 00:00:00 2001
+From 303256332e82decc27150a83fe8ba7ced793c876 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:28 +0800
 Subject: [PATCH 09/40] nvmem: sunxi_sid: add Allwinner T153 (sun8i-t153)

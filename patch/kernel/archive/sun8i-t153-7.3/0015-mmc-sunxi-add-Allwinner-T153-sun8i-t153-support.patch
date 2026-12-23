@@ -1,4 +1,4 @@
-From 3ca69641a743fdbd3ed4d5b971c9a6205ec7a23a Mon Sep 17 00:00:00 2001
+From 62ae4db86ae0aaf425d601d1b0ed9c6af80c0976 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:24 +0800
 Subject: [PATCH 15/40] mmc: sunxi: add Allwinner T153 (sun8i-t153) support

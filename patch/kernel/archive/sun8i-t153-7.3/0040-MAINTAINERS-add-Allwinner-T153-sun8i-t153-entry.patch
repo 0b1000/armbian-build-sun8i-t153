@@ -1,4 +1,4 @@
-From d5684d52975dbfbcfec651d739661e225ddf803e Mon Sep 17 00:00:00 2001
+From f15b8899db0cce1d5a1e58d1d3e164d44a59248f Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:35 +0800
 Subject: [PATCH 40/40] MAINTAINERS: add Allwinner T153 (sun8i-t153) entry

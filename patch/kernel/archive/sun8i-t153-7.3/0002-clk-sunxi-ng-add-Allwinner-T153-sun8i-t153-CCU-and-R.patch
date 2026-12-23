@@ -1,4 +1,4 @@
-From f485c52d693c8e6e004f6a452dfea04dc8585b65 Mon Sep 17 00:00:00 2001
+From ee3ee0f7e7c2cd7fd865184fbea83d8da226a322 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:27 +0800
 Subject: [PATCH 02/40] clk: sunxi-ng: add Allwinner T153 (sun8i-t153) CCU and

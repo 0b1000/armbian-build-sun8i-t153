@@ -1,4 +1,4 @@
-From 8fdcc0290c2d2fe8fd488a2d80165c02763c2f23 Mon Sep 17 00:00:00 2001
+From 2d1be844b24078a12327ae58d4bfdbea1d38bc5b Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:14 +0800
 Subject: [PATCH 06/12] sunxi: t153: add SPL SRAM, early clock and UART0

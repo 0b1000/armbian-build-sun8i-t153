@@ -1,4 +1,4 @@
-From afd6bfd900c695fdcd4111186a5e8c3343345b07 Mon Sep 17 00:00:00 2001
+From 6198b09a7bebe9deca5feff0ab2e3e5acb460b86 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:25 +0800
 Subject: [PATCH 19/40] dt-bindings: phy: sun8i-t153-usb-phy: add Allwinner

@@ -1,4 +1,4 @@
-From 92fe3fda7eaa745fab9121e51066cbf1b8053a65 Mon Sep 17 00:00:00 2001
+From f1452d1a9105ce15cfeaf535dd77c0f730d21054 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:24 +0800
 Subject: [PATCH 12/40] dt-bindings: rtc: sun6i-a31-rtc: add Allwinner T153

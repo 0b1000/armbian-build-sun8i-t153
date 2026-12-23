@@ -1,4 +1,4 @@
-From f90df2e1c4658885990f95514bdf7b9e180f3a51 Mon Sep 17 00:00:00 2001
+From 3721b2d6fa1b16f99fa75f079421d44a02251cc4 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:26 +0800
 Subject: [PATCH 25/40] iio: adc: sun20i-gpadc: add Allwinner T153 (sun8i-t153)

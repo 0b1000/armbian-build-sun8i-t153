@@ -1,4 +1,4 @@
-From 35cae7cf442b82b0552a8a52698ee14857638118 Mon Sep 17 00:00:00 2001
+From 0383731bb8dff656fd61e8ed57c0ae6c47542d45 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:26 +0800
 Subject: [PATCH 24/40] dt-bindings: iio: adc: sun20i-d1-gpadc: add Allwinner

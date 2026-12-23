@@ -1,4 +1,4 @@
-From 00c892f483d22a8e4bbcd1b2380f1c72d5f50cb0 Mon Sep 17 00:00:00 2001
+From 0e82cfc4eb7ed3f35319719edc9e8ecef843238f Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:28:41 +0800
 Subject: [PATCH 01/12] dts: upstream: arm: allwinner: add Allwinner T153

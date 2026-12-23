@@ -1,4 +1,4 @@
-From dced9a9e38251fa5acd648d759750e9d8ed2daec Mon Sep 17 00:00:00 2001
+From f21ea0c4cddd50b7454ba4c681ee28de50acfee3 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:28 +0800
 Subject: [PATCH 36/40] dt-bindings: display: sun4i-a10-display-engine: add

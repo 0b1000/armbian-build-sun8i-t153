@@ -1,4 +1,4 @@
-From 6cbde3b7236389e770bb32d61633b3b734429b4f Mon Sep 17 00:00:00 2001
+From 46f7363d50be0ac72b8ec71d88460223c796c65e Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:26 +0800
 Subject: [PATCH 27/40] net: stmmac: dwmac-sun55i: add Allwinner T153

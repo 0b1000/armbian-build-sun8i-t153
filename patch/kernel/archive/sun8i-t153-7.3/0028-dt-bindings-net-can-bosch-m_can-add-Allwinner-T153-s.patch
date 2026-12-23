@@ -1,4 +1,4 @@
-From dad3eb673db35ea8bd242e9a4e8aa5daf0b4a382 Mon Sep 17 00:00:00 2001
+From 114e12b84103dbaab168dfb3eb4c016c7c780e96 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:26 +0800
 Subject: [PATCH 28/40] dt-bindings: net: can: bosch,m_can: add Allwinner T153

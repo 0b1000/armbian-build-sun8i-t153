@@ -1,4 +1,4 @@
-From ffbeb74f09b8973430557bd3556dad1f9a0dc2b0 Mon Sep 17 00:00:00 2001
+From f6b1417b4d2d12be117b6511a1230330df5d3fb9 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:05:49 +0800
 Subject: [PATCH 03/40] pinctrl: sunxi: add Allwinner T153 (sun8i-t153) PIO and

@@ -1,4 +1,4 @@
-From 28eba3eadc2868b0d7b9c22b7194f09df2ec29c9 Mon Sep 17 00:00:00 2001
+From 1d5a9d0b4e210cbd885572e8b7f23cd174390135 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:28:41 +0800
 Subject: [PATCH 03/12] pinctrl: sunxi: add Allwinner T153 (sun8i-t153) V3

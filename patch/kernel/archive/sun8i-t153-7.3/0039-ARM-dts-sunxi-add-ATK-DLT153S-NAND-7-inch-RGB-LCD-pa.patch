@@ -1,4 +1,4 @@
-From db93defe9c5947611fd8d9d1abc32cfd7cfd9aed Mon Sep 17 00:00:00 2001
+From c97fb480f6bf448e08524075ed12c38da5460896 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:43 +0800
 Subject: [PATCH 39/40] ARM: dts: sunxi: add ATK-DLT153S-NAND 7-inch RGB LCD

@@ -1,4 +1,4 @@
-From 7bf47430c3c34e810a81ab1034e14b05addd6557 Mon Sep 17 00:00:00 2001
+From 00f08c47c2ff2c7dc3c3ba606d5d908b8211a8e8 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:24 +0800
 Subject: [PATCH 13/40] rtc: sun6i: add Allwinner T153 (sun8i-t153) support

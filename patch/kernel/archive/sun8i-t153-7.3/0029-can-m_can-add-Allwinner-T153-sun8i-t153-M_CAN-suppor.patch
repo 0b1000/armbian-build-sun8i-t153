@@ -1,4 +1,4 @@
-From 154182519aa51c732797083d92094c11e195b738 Mon Sep 17 00:00:00 2001
+From 8b42cd12f216ed228a956ab3d18d2269ab67a6ae Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:27 +0800
 Subject: [PATCH 29/40] can: m_can: add Allwinner T153 (sun8i-t153) M_CAN

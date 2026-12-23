@@ -1,4 +1,4 @@
-From 1f85290408ab0cd67432fe50d8938040aac3d29a Mon Sep 17 00:00:00 2001
+From 724bddf03031d52070b93a68133d38916b250a80 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:29:14 +0800
 Subject: [PATCH 05/12] sunxi: add Allwinner T153 SoC and Alientek

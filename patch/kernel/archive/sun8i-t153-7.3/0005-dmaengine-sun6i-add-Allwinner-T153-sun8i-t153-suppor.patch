@@ -1,4 +1,4 @@
-From dbca1dce36084e3bbfe5d3168d4ba2dea0c8a85e Mon Sep 17 00:00:00 2001
+From c67ad259bec47751603fb6f664d48ba6910f0ff5 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 01:32:28 +0800
 Subject: [PATCH 05/40] dmaengine: sun6i: add Allwinner T153 (sun8i-t153)

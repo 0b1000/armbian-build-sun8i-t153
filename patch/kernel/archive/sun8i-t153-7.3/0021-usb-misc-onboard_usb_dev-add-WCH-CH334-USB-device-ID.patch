@@ -1,4 +1,4 @@
-From 1bd5757c4d566e16cdc033bdd2c2ec44b3a43591 Mon Sep 17 00:00:00 2001
+From 5910155fc01c1f706222fe78fdfdcf39e36bdcd6 Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 17:06:25 +0800
 Subject: [PATCH 21/40] usb: misc: onboard_usb_dev: add WCH CH334 USB device ID
