@@ -1,8 +1,8 @@
-From 77f046471c8107993a85b2fd91db876ec0152038 Mon Sep 17 00:00:00 2001
+From 742964c77164ba3cd2660cc6aa14efc7b11ef6bb Mon Sep 17 00:00:00 2001
 From: 0b1000 <14858335+0b1000@users.noreply.github.com>
 Date: Sun, 13 Dec 2026 03:50:17 +0800
-Subject: [PATCH] sunxi: t153: enable boot.scr bootmeth and move kernel_addr_r
- clear of E907
+Subject: [PATCH 12/12] sunxi: t153: enable boot.scr bootmeth and move
+ kernel_addr_r clear of E907
 
 Enable CONFIG_BOOTSTD_FULL and CONFIG_BOOTMETH_SCRIPT for the
 ATK-DLT153S-NAND defconfig so that "bootflow scan -b" is supported

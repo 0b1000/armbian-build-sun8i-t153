@@ -1,0 +1,27 @@
+From dd8165f16e6325c9ae5e1e43c2d4ae178b285f8e Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 17:06:25 +0800
+Subject: [PATCH 17/40] spi: sun6i: add Allwinner T153 (sun8i-t153) support
+
+Add the allwinner,sun8i-t153-spi match entry to spi-sun6i.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ drivers/spi/spi-sun6i.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/spi/spi-sun6i.c b/drivers/spi/spi-sun6i.c
+index 4631e9c7c..420bc3098 100644
+--- a/drivers/spi/spi-sun6i.c
++++ b/drivers/spi/spi-sun6i.c
+@@ -786,6 +786,7 @@ static const struct sun6i_spi_cfg sun50i_r329_spi_cfg = {
+ static const struct of_device_id sun6i_spi_match[] = {
+ 	{ .compatible = "allwinner,sun6i-a31-spi", .data = &sun6i_a31_spi_cfg },
+ 	{ .compatible = "allwinner,sun8i-h3-spi",  .data = &sun8i_h3_spi_cfg },
++	{ .compatible = "allwinner,sun8i-t153-spi", .data = &sun50i_r329_spi_cfg },
+ 	{ .compatible = "allwinner,sun50i-r329-spi", .data = &sun50i_r329_spi_cfg },
+ 	/*
+ 	 * A523's SPI controller has a combined RX buffer + FIFO counter
+-- 
+2.34.1
+

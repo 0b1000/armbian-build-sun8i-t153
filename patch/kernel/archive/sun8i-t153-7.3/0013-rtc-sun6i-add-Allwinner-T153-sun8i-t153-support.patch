@@ -1,0 +1,28 @@
+From e6064c2e2d0dc55b2606fa6d69a23ee2c820d68a Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 17:06:24 +0800
+Subject: [PATCH 13/40] rtc: sun6i: add Allwinner T153 (sun8i-t153) support
+
+Add Allwinner T153 (sun8i-t153) RTC compatible data to rtc-sun6i.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ drivers/rtc/rtc-sun6i.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/rtc/rtc-sun6i.c b/drivers/rtc/rtc-sun6i.c
+index 7fc60880e..f00b55331 100644
+--- a/drivers/rtc/rtc-sun6i.c
++++ b/drivers/rtc/rtc-sun6i.c
+@@ -861,6 +861,8 @@ static const struct of_device_id sun6i_rtc_dt_ids[] = {
+ 	{ .compatible = "allwinner,sun8i-a23-rtc" },
+ 	{ .compatible = "allwinner,sun8i-h3-rtc" },
+ 	{ .compatible = "allwinner,sun8i-r40-rtc" },
++	{ .compatible = "allwinner,sun8i-t153-rtc",
++		.data = (void *)RTC_LINEAR_DAY },
+ 	{ .compatible = "allwinner,sun8i-v3-rtc" },
+ 	{ .compatible = "allwinner,sun50i-h5-rtc" },
+ 	{ .compatible = "allwinner,sun50i-h6-rtc" },
+-- 
+2.34.1
+
