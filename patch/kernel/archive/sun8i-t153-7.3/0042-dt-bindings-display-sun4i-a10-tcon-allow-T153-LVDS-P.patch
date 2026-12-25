@@ -1,0 +1,54 @@
+From a842a4705191e66f61b8801e5839b31cc9c5e955 Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Sun, 27 Dec 2026 02:52:22 +0800
+Subject: [PATCH 42/54] dt-bindings: display: sun4i-a10-tcon: allow T153 LVDS
+ PHY
+
+Allow optional phys/phy-names ("lvds") on allwinner,sun8i-t153-tcon-lcd
+to reference the external MIPI DSI/LVDS combo PHY.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ .../display/allwinner,sun4i-a10-tcon.yaml     | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-tcon.yaml b/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-tcon.yaml
+index 889faa27d..8c87bfb32 100644
+--- a/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-tcon.yaml
++++ b/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-tcon.yaml
+@@ -81,6 +81,13 @@ properties:
+   dmas:
+     maxItems: 1
+ 
++  phys:
++    maxItems: 1
++    description: Optional external LVDS combo PHY phandle.
++
++  phy-names:
++    const: lvds
++
+   resets:
+     anyOf:
+       - items:
+@@ -290,6 +297,18 @@ allOf:
+         - "#clock-cells"
+         - clock-output-names
+ 
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              const: allwinner,sun8i-t153-tcon-lcd
++
++    then:
++      properties:
++        phys: false
++        phy-names: false
++
+   - if:
+       properties:
+         compatible:
+-- 
+2.34.1
+

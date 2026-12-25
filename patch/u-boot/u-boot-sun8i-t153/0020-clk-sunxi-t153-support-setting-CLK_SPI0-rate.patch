@@ -1,0 +1,89 @@
+From ce0cc204b7b0a114cff51ab3ad6099b4eb72e38e Mon Sep 17 00:00:00 2001
+From: 0b1000 <14858335+0b1000@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 23:59:42 +0800
+Subject: [PATCH 20/25] clk: sunxi: t153: support setting CLK_SPI0 rate
+
+Add CLK_SPI0 rate configuration to t153_ccu_set_rate() using the same
+osc24M (mux 0) and pll-peri0-200m (mux 3) parents and CCU_FEATURE_DUAL_DIV
+divider formula (parent / N / M, N and M in 1..32) as Linux
+ccu-sun8i-t153.
+
+- Select osc24M for rates <= 24 MHz and pll-peri0-200m above 24 MHz.
+- Search N/M pairs so low rates such as 400 kHz resolve exactly without
+  overshooting the requested clock, returning -EINVAL for rate 0.
+- Leave CLK_GMAC0_PHY and CLK_GMAC1_PHY handling unchanged.
+
+Signed-off-by: 0b1000 <14858335+0b1000@users.noreply.github.com>
+---
+ drivers/clk/sunxi/clk_t153.c | 48 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
+diff --git a/drivers/clk/sunxi/clk_t153.c b/drivers/clk/sunxi/clk_t153.c
+index 2645ec1c..07da76a6 100644
+--- a/drivers/clk/sunxi/clk_t153.c
++++ b/drivers/clk/sunxi/clk_t153.c
+@@ -120,6 +120,50 @@ static struct ccu_reset t153_resets[] = {
+ 	[RST_BUS_GMAC1_AHB]		= RESET(0x141c, BIT(16)),
+ };
+ 
++static ulong t153_set_spi_rate(struct ccu_plat *plat, u32 off, ulong rate)
++{
++	u32 mux, n, m, best_n = 1, best_m = 1;
++	ulong parent_rate, target_div, best_rate = 0;
++
++	if (rate <= 24000000UL) {
++		mux = 0; /* osc24M */
++		parent_rate = 24000000UL;
++	} else {
++		mux = 3; /* pll-peri0-200m */
++		parent_rate = 200000000UL;
++	}
++
++	target_div = DIV_ROUND_UP(parent_rate, rate);
++	if (target_div >= 32UL * 32UL) {
++		best_n = 32;
++		best_m = 32;
++		best_rate = parent_rate / (32UL * 32UL);
++	} else {
++		/* Match CCU_FEATURE_DUAL_DIV: rate = (parent / N) / M. */
++		for (n = 1; n <= 32; n++) {
++			ulong cur_rate;
++
++			m = DIV_ROUND_UP(target_div, n);
++			if (m > 32)
++				continue;
++			cur_rate = parent_rate / (n * m);
++			if (cur_rate > best_rate) {
++				best_rate = cur_rate;
++				best_n = n;
++				best_m = m;
++				if (best_rate == rate)
++					break;
++			}
++		}
++	}
++
++	clrsetbits_le32(plat->base + off,
++			GENMASK(26, 24) | GENMASK(12, 8) | GENMASK(4, 0),
++			(mux << 24) | ((best_n - 1) << 8) | (best_m - 1));
++
++	return best_rate;
++}
++
+ static ulong t153_ccu_set_rate(struct ccu_plat *plat, unsigned long id,
+ 			       ulong rate)
+ {
+@@ -132,6 +176,10 @@ static ulong t153_ccu_set_rate(struct ccu_plat *plat, unsigned long id,
+ 	case CLK_GMAC1_PHY:
+ 		off = 0x1410;
+ 		break;
++	case CLK_SPI0:
++		if (!rate)
++			return -EINVAL;
++		return t153_set_spi_rate(plat, 0xf00, rate);
+ 	default:
+ 		return -ENOSYS;
+ 	}
+-- 
+2.34.1
+
